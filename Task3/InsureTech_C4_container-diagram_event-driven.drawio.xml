@@ -1,0 +1,202 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.1 Chrome/142.0.7444.265 Electron/39.8.0 Safari/537.36" version="29.6.1">
+  <diagram id="insuretech-task3-event-driven" name="InsureTech Task3 Event-Driven">
+    <mxGraphModel dx="1148" dy="764" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1250" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1" value="InsureTech C4 Container diagram: переход на Event-Driven" vertex="1">
+          <mxGeometry height="40" width="820" x="40" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=left;spacing=10" value="Серые стрелки — синхронные REST/TCP вызовы. Оранжевые пунктирные стрелки — события через брокер. Функциональная декомпозиция сервисов сохранена." vertex="1">
+          <mxGeometry height="60" width="980" x="40" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary" parent="1" style="rounded=1;fontSize=16;whiteSpace=wrap;html=1;dashed=1;arcSize=20;fillColor=none;strokeColor=#666666;fontColor=#333333;align=left;verticalAlign=bottom;spacing=10;dashPattern=8 4;container=0" value="InsureTech Prod&#xa;[Виртуальная машина / Kubernetes namespace]" vertex="1">
+          <mxGeometry height="900" width="1180" x="360" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="client" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#174a7c;strokeColor=#0b3157;fontColor=#ffffff;fontSize=16;fontStyle=1" value="Клиент&#xa;[Person]" vertex="1">
+          <mxGeometry height="70" width="150" x="495" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="web" parent="1" style="shape=mxgraph.c4.webBrowserContainer2;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;strokeColor=#118ACD;fillColor=#23A2D9;strokeColor2=#0E7DAD;fontSize=12;fontColor=#ffffff;align=center" value="InsureTech Web&#xa;[Container: JavaScript, React]&#xa;&#xa;Веб-приложение InsureTech" vertex="1">
+          <mxGeometry height="145" width="230" x="460" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="core" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD" value="core-app&#xa;[Container: Kotlin, SpringBoot]&#xa;&#xa;Монолит: витрина продуктов, оформление страховок, купленные страховки" vertex="1">
+          <mxGeometry height="130" width="250" x="460" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="coredb" parent="1" style="shape=cylinder3;size=6;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;fillColor=#23A2D9;fontSize=12;fontColor=#ffffff;align=center;strokeColor=#0E7DAD" value="core-db&#xa;[Container: PostgreSQL]&#xa;&#xa;Заявки, полисы, read-model продуктов и тарифов, outbox" vertex="1">
+          <mxGeometry height="120" width="250" x="460" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="clientinfo" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD" value="client-info&#xa;[Container: Kotlin, SpringBoot]&#xa;&#xa;Сервис учета клиентских данных" vertex="1">
+          <mxGeometry height="110" width="250" x="820" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="clientdb" parent="1" style="shape=cylinder3;size=6;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;fillColor=#23A2D9;fontSize=12;fontColor=#ffffff;align=center;strokeColor=#0E7DAD" value="ins-comp-settlement-db&#xa;[Container: PostgreSQL]&#xa;&#xa;Клиенты, ФИО, телефон, паспорт и др." vertex="1">
+          <mxGeometry height="120" width="270" x="1160" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="aggregator" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD" value="ins-product-aggregator&#xa;[Container: Kotlin, SpringBoot]&#xa;&#xa;Интеграция со страховыми компаниями, нормализация продуктов и тарифов" vertex="1">
+          <mxGeometry height="125" width="280" x="865" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="broker" parent="1" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontStyle=1" value="Event Broker&#xa;[Container: Kafka]&#xa;&#xa;topics: product-events, policy-events&#xa;retention + consumer offsets" vertex="1">
+          <mxGeometry height="135" width="260" x="875" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="settlement" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD" value="ins-comp-settlement&#xa;[Container: Kotlin, SpringBoot]&#xa;&#xa;Взаиморасчеты со страховыми компаниями, consumer событий" vertex="1">
+          <mxGeometry height="130" width="250" x="1200" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="settlementdb" parent="1" style="shape=cylinder3;size=6;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;fillColor=#23A2D9;fontSize=12;fontColor=#ffffff;align=center;strokeColor=#0E7DAD" value="ins-comp-settlement-db&#xa;[Container: PostgreSQL]&#xa;&#xa;Оформленные страховки, условия взаиморасчетов, read-model тарифов" vertex="1">
+          <mxGeometry height="120" width="250" x="1200" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="partners" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;fontSize=13;fontStyle=1" value="Системы партнеров&#xa;[Software System]&#xa;&#xa;Интегрируют страховые услуги в свои продукты" vertex="1">
+          <mxGeometry height="120" width="240" x="50" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="payment" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;fontSize=13;fontStyle=1" value="Платежный сервис&#xa;[Software System]&#xa;&#xa;Оплата страховок" vertex="1">
+          <mxGeometry height="110" width="240" x="50" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="insurers" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;fontSize=13;fontStyle=1" value="Системы страховых компаний&#xa;[Software System]&#xa;&#xa;API для тарифов, продуктов, взаиморасчетов и оформления" vertex="1">
+          <mxGeometry height="130" width="250" x="1650" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="note-outbox" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#ffffff;strokeColor=#666666;fontSize=13;align=left;spacing=10" value="Transactional Outbox: core-app записывает PolicyIssued в core-db/outbox в той же транзакции, что и полис. Publisher доставляет событие в Kafka. Это защищает от потери события после commit." vertex="1">
+          <mxGeometry height="150" width="290" x="50" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="note-polling" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#ffffff;strokeColor=#666666;fontSize=13;align=left;spacing=10" value="REST polling продуктов из core-app и settlement убран из основного потока. Потребители обновляют локальные read-model по событиям ProductCatalogUpdated/ProductTariffsUpdated." vertex="1">
+          <mxGeometry height="140" width="300" x="1565" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="e-client-web" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=blockThin;endFill=1;strokeColor=#828282;fontSize=10" target="web">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-client-web-label" connectable="0" parent="e-client-web" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10" value="Использует [HTTPS]" vertex="1">
+          <mxGeometry relative="1" x="-0.1" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-web-core" edge="1" parent="1" source="web" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=blockThin;endFill=1;strokeColor=#828282;fontSize=10" target="core">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-web-core-label" connectable="0" parent="e-web-core" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10" value="Тарифы, оформление [REST]" vertex="1">
+          <mxGeometry relative="1" x="-0.1" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-partners-core" edge="1" parent="1" source="partners" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=blockThin;endFill=1;strokeColor=#828282;fontSize=10" target="core">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-payment-core" edge="1" parent="1" source="core" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=blockThin;endFill=1;strokeColor=#828282;fontSize=10" target="payment">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="610" />
+              <mxPoint x="350" y="405" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-core-db" edge="1" parent="1" source="core" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=blockThin;endFill=1;strokeColor=#828282;fontSize=10" target="coredb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-core-clientinfo" edge="1" parent="1" source="core" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=blockThin;endFill=1;strokeColor=#828282;fontSize=10" target="clientinfo">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="765" y="610" />
+              <mxPoint x="765" y="355" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-core-clientinfo-label" connectable="0" parent="e-core-clientinfo" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10" value="Данные клиента [REST]" vertex="1">
+          <mxGeometry relative="1" x="-0.1" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-clientinfo-db" edge="1" parent="1" source="clientinfo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=blockThin;endFill=1;strokeColor=#828282;fontSize=10" target="clientdb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-aggregator-insurers" edge="1" parent="1" source="aggregator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=blockThin;endFill=1;strokeColor=#828282;fontSize=10;entryX=0.002;entryY=0.209;entryDx=0;entryDy=0;entryPerimeter=0;" target="insurers">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1005" y="500" />
+              <mxPoint x="1490" y="500" />
+              <mxPoint x="1490" y="572" />
+            </Array>
+            <mxPoint x="1590" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-aggregator-insurers-label" connectable="0" parent="e-aggregator-insurers" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;rotation=0;" value="Получение продуктов и тарифов [REST/SOAP/GraphQL]" vertex="1">
+          <mxGeometry relative="1" x="-0.1" y="-1" as="geometry">
+            <mxPoint x="-43" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-settlement-insurers" edge="1" parent="1" source="settlement" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=blockThin;endFill=1;strokeColor=#828282;fontSize=10" target="insurers">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1490" y="625" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-settlement-insurers-label" connectable="0" parent="e-settlement-insurers" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10" value="Взаиморасчеты [REST/SOAP/GraphQL]" vertex="1">
+          <mxGeometry relative="1" x="-0.1" y="1" as="geometry">
+            <mxPoint x="19" y="31" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-settlement-db" edge="1" parent="1" source="settlement" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=blockThin;endFill=1;strokeColor=#828282;fontSize=10" target="settlementdb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-aggregator-broker" edge="1" parent="1" source="aggregator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#d79b00;dashed=1;strokeWidth=2;fontSize=10" target="broker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev-aggregator-broker-label" connectable="0" parent="ev-aggregator-broker" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#8a5a00" value="ProductCatalogUpdated&#xa;ProductTariffsUpdated" vertex="1">
+          <mxGeometry relative="1" x="-0.08" y="-1" as="geometry">
+            <mxPoint x="1" y="-21" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ev-core-broker" edge="1" parent="1" source="coredb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#d79b00;dashed=1;strokeWidth=2;fontSize=10" target="broker">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="770" y="880" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ev-core-broker-label" connectable="0" parent="ev-core-broker" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#8a5a00" value="PolicyIssued&#xa;через outbox publisher" vertex="1">
+          <mxGeometry relative="1" x="-0.08" y="-1" as="geometry">
+            <mxPoint x="9" y="55" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ev-broker-core" edge="1" parent="1" source="broker" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#d79b00;dashed=1;strokeWidth=2;fontSize=10" target="core">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="805" y="825" />
+              <mxPoint x="805" y="620" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ev-broker-core-label" connectable="0" parent="ev-broker-core" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#8a5a00" value="consume product-events&#xa;обновление read-model" vertex="1">
+          <mxGeometry relative="1" x="-0.1" y="-1" as="geometry">
+            <mxPoint y="-54" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ev-broker-settlement" edge="1" parent="1" source="broker" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#d79b00;dashed=1;strokeWidth=2;fontSize=10" target="settlement">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1325" y="825" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ev-broker-settlement-label" connectable="0" parent="ev-broker-settlement" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#8a5a00" value="consume product-events&#xa;consume policy-events" vertex="1">
+          <mxGeometry relative="1" x="-0.05" y="-1" as="geometry">
+            <mxPoint x="-56" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rec-core-settlement" edge="1" parent="1" source="settlement" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=blockThin;endFill=1;strokeColor=#828282;dashed=1;fontSize=10" target="core">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1325" y="720" />
+              <mxPoint x="585" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rec-core-settlement-label" connectable="0" parent="rec-core-settlement" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10" value="резервная сверка оформленных страховок [REST, daily reconciliation]" vertex="1">
+          <mxGeometry relative="1" x="-0.05" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

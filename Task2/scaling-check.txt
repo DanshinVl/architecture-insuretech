@@ -1,0 +1,61 @@
+Task2 scaling check
+Date: 2026-06-02
+
+Cluster preparation:
+
+minikube start
+minikube addons enable metrics-server
+minikube image build -t scaletestapp:1.0.0 scaletestapp-main
+kubectl apply -f Task2/deployment.yaml -f Task2/service.yaml -f Task2/hpa.yaml
+
+Initial state:
+
+kubectl get deployment scaletestapp
+NAME           READY   UP-TO-DATE   AVAILABLE   AGE
+scaletestapp   1/1     1            1           51s
+
+kubectl get hpa scaletestapp
+NAME           REFERENCE                 TARGETS           MINPODS   MAXPODS   REPLICAS   AGE
+scaletestapp   Deployment/scaletestapp   memory: 52%/80%   1         10        1          52s
+
+After lowering memory request to 2Mi and applying updated manifests:
+
+kubectl get hpa scaletestapp
+NAME           REFERENCE                 TARGETS            MINPODS   MAXPODS   REPLICAS   AGE
+scaletestapp   Deployment/scaletestapp   memory: 230%/80%   1         10        4          3m52s
+
+Final autoscaled state:
+
+kubectl get deployment scaletestapp
+NAME           READY   UP-TO-DATE   AVAILABLE   AGE
+scaletestapp   10/10   10           10          9m5s
+
+kubectl get hpa scaletestapp
+NAME           REFERENCE                 TARGETS            MINPODS   MAXPODS   REPLICAS   AGE
+scaletestapp   Deployment/scaletestapp   memory: 233%/80%   1         10        10         9m5s
+
+kubectl get pods -l app=scaletestapp -o wide
+NAME                           READY   STATUS    RESTARTS   AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+scaletestapp-6f5f4cc6c-2vdtw   1/1     Running   0          20s     10.244.0.15   minikube   <none>           <none>
+scaletestapp-6f5f4cc6c-5z56d   1/1     Running   0          2m35s   10.244.0.8    minikube   <none>           <none>
+scaletestapp-6f5f4cc6c-9h9tk   1/1     Running   0          80s     10.244.0.10   minikube   <none>           <none>
+scaletestapp-6f5f4cc6c-pqgsn   1/1     Running   0          20s     10.244.0.14   minikube   <none>           <none>
+scaletestapp-6f5f4cc6c-rw42k   1/1     Running   0          2m38s   10.244.0.7    minikube   <none>           <none>
+scaletestapp-6f5f4cc6c-s5l7l   1/1     Running   0          65s     10.244.0.11   minikube   <none>           <none>
+scaletestapp-6f5f4cc6c-shzvh   1/1     Running   0          20s     10.244.0.16   minikube   <none>           <none>
+scaletestapp-6f5f4cc6c-sjcm6   1/1     Running   0          20s     10.244.0.13   minikube   <none>           <none>
+scaletestapp-6f5f4cc6c-svq9l   1/1     Running   0          80s     10.244.0.9    minikube   <none>           <none>
+scaletestapp-6f5f4cc6c-wghl7   1/1     Running   0          65s     10.244.0.12   minikube   <none>           <none>
+
+Locust headless run:
+
+locust -f Task2/locustfile.py --headless -u 50 -r 10 -t 30s --host http://127.0.0.1:56897
+
+Final Locust result:
+
+Type     Name   # reqs   # fails      Avg   Min   Max   Med   req/s
+GET      /      479      0(0.00%)     7     1     52    4     16.16
+
+Notes:
+
+The sample Go service has stable memory consumption under HTTP load. HPA uses memory requests as the denominator, so memory request is set to 2Mi while the required memory limit remains 30Mi. This makes autoscaling visible in Minikube and keeps the manifest aligned with the assignment requirement.
