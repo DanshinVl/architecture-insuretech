@@ -1,0 +1,47 @@
+schema {
+  query: Query
+}
+
+type Query {
+  """
+  Equivalent to GET /clients/{id}.
+  Returns base client information and allows callers to request nested
+  documents and relatives only when they are needed.
+  """
+  client(id: ID!): Client
+
+  """
+  Equivalent to GET /clients/{id}/documents.
+  Kept as a top-level query for scenarios where only documents are needed.
+  """
+  clientDocuments(clientId: ID!): [Document!]!
+
+  """
+  Equivalent to GET /clients/{id}/relatives.
+  Kept as a top-level query for scenarios where only relatives are needed.
+  """
+  clientRelatives(clientId: ID!): [Relative!]!
+}
+
+type Client {
+  id: ID!
+  name: String!
+  age: Int
+  documents: [Document!]!
+  relatives: [Relative!]!
+}
+
+type Document {
+  id: ID!
+  type: String!
+  number: String!
+  issueDate: String
+  expiryDate: String
+}
+
+type Relative {
+  id: ID!
+  relationType: String!
+  name: String!
+  age: Int
+}
